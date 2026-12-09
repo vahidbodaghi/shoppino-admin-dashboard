@@ -25,91 +25,96 @@ import AddUser from "./features/Users/AddUser";
 import AddOrder from "./features/Order/AddOrder";
 import OrderDetails from "./Pages/Orders/OrderDetails";
 
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      element: <DashboardLayout />,
+      children: [
+        {
+          index: true,
+          element: <Home />,
+        },
+        {
+          path: "products",
+          element: <Products />,
+        },
+        {
+          path: "products/add",
+          element: <AddProduct />,
+        },
+        {
+          path: "users",
+          element: <Users />,
+        },
+        {
+          path: "users/add",
+          element: <AddUser />,
+        },
+        {
+          path: "comments",
+          element: <Comments />,
+        },
+        {
+          path: "comments/:id",
+          element: <CommentsDetail />,
+        },
+        {
+          path: "tickets",
+          element: <Tickets />,
+        },
+        {
+          path: "tasks/:id",
+          element: <TasksDetail />,
+        },
+        {
+          path: "orders",
+          element: <Orders />,
+        },
+        {
+          path: "orders/:id",
+          element: <OrderDetails />,
+        },
+        {
+          path: "orders/new",
+          element: <AddOrder />,
+        },
+        {
+          path: "categories",
+          element: <Categories />,
+        },
+        {
+          path: "analytics",
+          element: <Analytics />,
+        },
+        {
+          path: "settings",
+          element: <Settings />,
+          children: [
+            {
+              index: true,
+              element: <ProfileSettings />,
+            },
+            {
+              path: "security",
+              element: <SecuritySettings />,
+            },
+            {
+              path: "store",
+              element: <StoreSettings />,
+            },
+            {
+              path: "notifications",
+              element: <NotificationSettings />,
+            },
+          ],
+        },
+      ],
+    },
+  ],
   {
-    path: "/",
-    element: <DashboardLayout />,
-    children: [
-      {
-        index: true,
-        element: <Home />,
-      },
-      {
-        path: "products",
-        element: <Products />,
-      },
-      {
-        path: "products/add",
-        element: <AddProduct />,
-      },
-      {
-        path: "users",
-        element: <Users />,
-      },
-      {
-        path: "users/add",
-        element: <AddUser />,
-      },
-      {
-        path: "comments",
-        element: <Comments />,
-      },
-      {
-        path: "comments/:id",
-        element: <CommentsDetail />,
-      },
-      {
-        path: "tickets",
-        element: <Tickets />,
-      },
-      {
-        path: "tasks/:id",
-        element: <TasksDetail />,
-      },
-      {
-        path: "orders",
-        element: <Orders />,
-      },
-      {
-        path: "orders/:id",
-        element: <OrderDetails />,
-      },
-      {
-        path: "orders/new",
-        element: <AddOrder />,
-      },
-      {
-        path: "categories",
-        element: <Categories />,
-      },
-      {
-        path: "analytics",
-        element: <Analytics />,
-      },
-      {
-        path: "settings",
-        element: <Settings />,
-        children: [
-          {
-            index: true,
-            element: <ProfileSettings />,
-          },
-          {
-            path: "security",
-            element: <SecuritySettings />,
-          },
-          {
-            path: "store",
-            element: <StoreSettings />,
-          },
-          {
-            path: "notifications",
-            element: <NotificationSettings />,
-          },
-        ],
-      },
-    ],
-  },
-]);
+    basename: import.meta.env.BASE_URL,
+  }
+);
 
 export default router;
